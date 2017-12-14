@@ -2,11 +2,11 @@ Welcome to the no-business-business-cards wiki!
 
 We're going to learn to code by coding our very own business cards. While I can't promise they will get you a job or even look good (that's up to you!), it should be a fun way to learn a little about creative coding basics and design.
 
-I. Get Started
+###I. Get Started
 We will code in JavaScript using the p5.js library and Sublime Text Editor (INSERT LINKS), though you can of course use any other text editor. Otherwise, download Sublime Text Editor 3 and Let's start by setting up a blank template in p5.js, on which we'll code, or "sketch", our designs. Download, save and open THIS file directory somewhere on your computer. You should have the following file organization in your directory:
-•	empty-example [folder]
-o	index.html
-o	sketch.js
+* empty-example [folder]
+* index.html
+..* sketch.js
 o	libraries [folder]
 ♣	p5.dom.js
 ♣	p5.js
