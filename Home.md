@@ -3,7 +3,7 @@ Welcome to the no-business-business-cards wiki!
 We're going to learn to code by coding our very own business cards. While I can't promise they will get you a job or even look good (that's up to you!), it should be a fun way to learn a little about creative coding basics and design.
 
 ### I. Get Started
-We will code in JavaScript using the p5.js library and [Sublime Text Editor](https://www.sublimetext.com/3), though you can of course use any other text editor. Otherwise, download Sublime Text Editor 3 and Let's start by setting up a blank template in p5.js, on which we'll code, or "sketch", our designs. Download, save and open this repo somewhere on your computer. In the code folder first example titled "empty example", you should have the following file organization in your directory:
+We will code in JavaScript using the [p5.js library](https://p5js.org/) and [Sublime Text Editor](https://www.sublimetext.com/3), though you can of course use any other text editor. Otherwise, download Sublime Text Editor 3 and Let's start by setting up a blank template in p5.js, on which we'll code, or "sketch", our designs. Download, save and open this repo somewhere on your computer. In the code folder first example titled "empty example", you should have the following file organization in your directory:
 - empty-example [folder]
 - index.html
 - sketch.js
@@ -11,9 +11,10 @@ We will code in JavaScript using the p5.js library and [Sublime Text Editor](htt
   - p5.dom.js
   - p5.js
   - p5.sound.js
-For the rest of this tutorial, make sure that each new program you create has its own folder and file structure just like this one. In simple, this allows your p5.js program to communicate with the html document, p5.js JavaScript libraries and web browser so you can see your program in your web browser of choice.
+For the rest of this tutorial, make sure that each new program you create has its own folder and file structure just like this one. This allows your p5.js program to communicate with the html document, p5.js JavaScript libraries and web browser so you can see your program in your web browser of choice.
 
 P5.js can create as many objects and functions as you like (or your computer can handle), but most often any p5.js sketch will have at least the following:
+'''javascript
 function setup() {
 Some code..
 }
@@ -21,13 +22,13 @@ Some code..
 function draw() {
 Some code..
 }
-
+'''
 These functions are given to us by the p5.js library and do two fundamental things for us: 
-•	Function setup "sets up" our drawing environment (also called "context") one time, meaning it only runs once. For example, in order to draw shapes onto our screen we need to tell the computer where to draw. We do this by placing the following code into function setup():
-createCanvas(640, 480);
+- Function setup "sets up" our drawing environment (also called "context") one time, meaning it only runs once. For example, in order to draw shapes onto our screen we need to tell the computer where to draw. We do this by placing the following code into '''function setup()''':
+'''createCanvas(640, 480);'''
 This one line of code is translated by p5.js, JavaScript and html into machine code, telling our computer to give us a space of 640 pixels wide by 480 pixels high in our browser window so we can draw in it.
 
-•	Function draw "draws" in our 640 x 480 window which we just set up, just like the name suggests. Unlike function setup(), function draw() loops continuously, meaning whatever code we place inside the draw function will be repeated forever until we end the program. This is important to note. For instance, if we place the following line of code into the draw function and open the index.html file, we should see one stationary rectangle, nothing more:
+- Function draw "draws" in our 640 x 480 window which we just set up, just like the name suggests. Unlike function setup(), function draw() loops continuously, meaning whatever code we place inside the draw function will be repeated forever until we end the program. This is important to note. For instance, if we place the following line of code into the draw function and open the index.html file, we should see one stationary rectangle, nothing more:
 rect(20, 20, 200, 200);
 Yet, despite its stationary appearance, our program is continually drawing this rectangle at the framerate (normally around 60 times per second). Let's add some variation to our line of code to prove this:
       rect(20, 20, 200, random(200));
