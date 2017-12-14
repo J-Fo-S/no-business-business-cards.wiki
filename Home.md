@@ -24,39 +24,45 @@ Some code..
 }
 '''
 These functions are given to us by the p5.js library and do two fundamental things for us: 
-- Function setup "sets up" our drawing environment (also called "context") one time, meaning it only runs once. For example, in order to draw shapes onto our screen we need to tell the computer where to draw. We do this by placing the following code into '''function setup()''':
-'''createCanvas(640, 480);'''
+- Function setup "sets up" our drawing environment (also called "context") one time, meaning it only runs once. For example, in order to draw shapes onto our screen we need to tell the computer where to draw. We do this by placing the following code into '<function setup()>':
+'<createCanvas(640, 480);>'
 This one line of code is translated by p5.js, JavaScript and html into machine code, telling our computer to give us a space of 640 pixels wide by 480 pixels high in our browser window so we can draw in it.
 
-- Function draw "draws" in our 640 x 480 window which we just set up, just like the name suggests. Unlike function setup(), function draw() loops continuously, meaning whatever code we place inside the draw function will be repeated forever until we end the program. This is important to note. For instance, if we place the following line of code into the draw function and open the index.html file, we should see one stationary rectangle, nothing more:
-rect(20, 20, 200, 200);
+- Function draw "draws" in our 640 x 480 window which we just set up, just like the name suggests. Unlike '<function setup()>', '<function draw()>' loops continuously, meaning whatever code we place inside the draw function will be repeated forever until we end the program. This is important to note. For instance, if we place the following line of code into the draw function and open the '<index.html>' file, we should see one stationary rectangle, nothing more:
+'<rect(20, 20, 200, 200);>'
 Yet, despite its stationary appearance, our program is continually drawing this rectangle at the framerate (normally around 60 times per second). Let's add some variation to our line of code to prove this:
-      rect(20, 20, 200, random(200));
-Run the program and now we can see the bottom of our rectangle is rapidly moving. This is because the random(200) function gives us a random value between 0 and 200, and our continuous draw function loop draws the rectangle to the new size each frame.
+      '<rect(20, 20, 200, random(200));>'
+Run the program and now we can see the bottom of our rectangle is rapidly moving. This is because the '<random(200)>' function gives us a random value between 0 and 200, and our continuous draw function loop draws the rectangle to the new size each frame.
 
-Interactive Draw Positions
+### Interactive Draw Positions
+
 Believe it or not, with this one line of code we have the seed to generating and interactively controlling shapes across our entire screen, which I will call "canvas" from hereon. Since we've already generated a rectangle with variation, let's quickly look at making it interactive. Since our program is no longer empty, let's duplicate the entire folder and call it something different, like "interactive_rand_rect" or whatever.
-Now let's take advantage of another p5.js function that makes drawing and interactivity easy – mouseX and mouseY. As their names suggest, mouseX and mouseY give us the position (x and y coordinates)  of our mouse cursor. In our draw function, let's add them in:
-rect(mouseX, mouseY, random(200), random(200));
+Now let's take advantage of another p5.js function that makes drawing and interactivity easy – '<mouseX>' and '<mouseY>'. As their names suggest, mouseX and mouseY give us the position (x and y coordinates)  of our mouse cursor. In our draw function, let's add them in:
+'<rect(mouseX, mouseY, random(200), random(200));'>
 This tells our program to start the rectangle at the mouseX position and mouseY position, and end the rectangle at the x-axis position of random(200) and the y-axis position of random(200). Run the program, move your mouse cursor around and ta-da! You have your first interactive and generative program in p5.js.
-Of course, there's slightly more to the world of shapes than rectangles, so let's try another shape function from the p5.js library, line(), and add this to our program:
-line(0, 0, mouseX, mouseY);
-For other shapes and specifications on use, go to the p5.js reference page [insert link] and find the shapes section. Add and replace them with our current code to get a look and feel of their behavior.
-Finally, before we move on, perhaps you made the observation that our drawings, while interesting, are a bit messy with the shapes constantly being drawn on top of each other. What if we want to have just one shape drawn each time, with each loop of the draw function simply updating its parameters, but not having previous drawings show? For this p5.js offers a simple solution: background()
+Of course, there's slightly more to the world of shapes than rectangles, so let's try another shape function from the p5.js library, '<line()>', and add this to our program:
+'<line(0, 0, mouseX, mouseY);'>
+For other shapes and specifications on use, go to the [p5.js reference page](https://p5js.org/reference/) and find the shapes section. Add and replace them with our current code to get a look and feel of their behavior.
+Finally, before we move on, perhaps you made the observation that our drawings, while interesting, are a bit messy with the shapes constantly being drawn on top of each other. What if we want to have just one shape drawn each time, with each loop of the draw function simply updating its parameters, but not having previous drawings show? For this p5.js offers a simple solution: '<background()>'
 If we add background("grey") or background(100) to our code before our shapes, each draw loop will draw the entire canvas this color and then draw our shapes over it, in effect 'painting over' each previous drawing like so:
+'''javascript
 background(100);
 line(0, 0, mouseX, mouseY);
 rect(mouseX, mouseY, random(200), random(200));
+'''
 Great, so now we have a single rectangle and line interactive to our cursor with some random variation. But what if we want to fill up our entire canvas with shapes like before, but without all of the messy redrawing and overwriting?
 
 Iterating Over the Canvas Using Nested For Loops
 To fill up our canvas with shapes geometrically spaced throughout its entirety, like a grid, we could either do it the long and not so good way of writing code for each shape's position like this:
+'''javascript
 rect(0, 0, 50, 50);
 rect(100, 0, 150, 50);
 rect(200, 0, 250, 50);
+'''
 And so on throughout the entire canvas.. Lots of typing and not dynamic!
-Much better in this situation is to use nested for loops, one for the x-axis and one for the y-axis, which iterate through our entire canvas and draw shapes at each iteration where we specify (for a refresher on for loops, see here[insert link]
+Much better in this situation is to use nested for loops, one for the x-axis and one for the y-axis, which iterate through our entire canvas and draw shapes at each iteration where we specify (for a refresher on for loops, see [here](https://p5js.org/examples/control-iteration.html)
 Run the following code and try and understand what is happening
+'''javascript
 var w = 640;
 var h = 480;
  
@@ -74,10 +80,12 @@ function draw() {
       }
   }
 } 
-Note we are setting variables w and h globally to be our canvas height and width. 'Global' means that we can access (and update) the values of these variables anywhere in our program. If you look at the line() function, you can see we use w/2 and h/2 to draw each line starting from the center of our canvas. 
-Let's turn our attention to the nested for loops. For loops will loop inside of our draw loop as many times as we specify for each draw loop. If that's confusing, think like this. If a for loop is (var I = 0; I < 10; I++), then each for each single draw loop, the for loop will run ten times, and then the draw loop again, and the for loop 10 times, and so on. In our code, each for loop starts at var i or var j = 0, and increases 50 each loop until the value is greater than w and h. Look at our ellipse() function, which draws a circle each loop at (i, j, 20, 20). Since our i and j variables increase 50 pixels each iteration of the for loop, the result is a new circle every 50 pixels across the x-axis and every 50 pixels up and down the y-axis. On top of that, we draw a line from the center of the canvas to the center of each circle, giving a 3-d effect. Speaking for myself, I think this is quite nice!
+'''
+Note we are setting variables w and h globally to be our canvas height and width. 'Global' means that we can access (and update) the values of these variables anywhere in our program. If you look at the line() function, you can see we use '<w/2>' and '<h/2>' to draw each line starting from the center of our canvas. 
+Let's turn our attention to the nested for loops. For loops will loop inside of our draw loop as many times as we specify for each draw loop. If that's confusing, think like this. If a for loop is '<(var I = 0; I < 10; I++)>', then each for each single draw loop, the for loop will run ten times, and then the draw loop again, and the for loop 10 times, and so on. In our code, each for loop starts at '<var i>' or '<var j = 0>', and increases 50 each loop until the value is greater than w and h. Look at our '<ellipse()>' function, which draws a circle each loop at (i, j, 20, 20). Since our i and j variables increase 50 pixels each iteration of the for loop, the result is a new circle every 50 pixels across the x-axis and every 50 pixels up and down the y-axis. On top of that, we draw a line from the center of the canvas to the center of each circle, giving a 3-d effect. Speaking for myself, I think this is quite nice!
 
-Controlling Interactivity and Variation in Line, Color, Shape and Position
+### Controlling Interactivity and Variation in Line, Color, Shape and Position
+
 So we already have the ability to cover our entire canvas in shapes at positions of our choosing for each loop – wonderful. And since we've already learned a bit about variation and interactivity with our single shape programs, you can already experiment with adding these to our shape matrices. Yet, there are a couple additional considerations we need to make, and we also haven't yet explored how to vary our line thickness and shape colors, so let's have a quick look.
 Line Thickness, Shape and Color
 With p5.js we have the ability to easily alter our line thickness and color and shape color independently. Add the following code before the line() function in our last program:
