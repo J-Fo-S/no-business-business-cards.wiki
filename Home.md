@@ -4,7 +4,11 @@ We're going to learn to code by coding our very own business cards. While I can'
 
 ### I. Get Started
 
-If you are brand new to programming in practice and in concept as well, you might want to try making your way through [these graphic-based puzzles first](https://blockly-games.appspot.com/maze?lang=en&level=1&skin=0#h5xna9). Don't worry if it seems childish or not-so-cool. It's a good intro for any age to some basic processes you'll see and use again and again
+If you are brand new to programming in practice and in concept as well, you might want to try making your way through [these graphic-based puzzles first](https://blockly-games.appspot.com/maze?lang=en&level=1&skin=0#h5xna9). Don't worry if it seems childish or not-so-cool. It's a good intro for any age to some basic processes you'll see and use again and again.
+
+We will skip some fundamentals in order to jump right into creative coding, but ultimately you'll want to learn more about web programming in general if you continue in this field. There's so many things to learn, but I've taken these 7 elements from Lonce Wyce's very nice [MOOC](https://www.kadenze.com/courses/web-coding-fundamentals-for-artists/info) introducing web coding with a different JS library as a basis that you'll ultimately want to be familiar with.
+
+![Lonce's MOOC](https://github.com/J-Fo-S/no-business-business-cards/tree/master/assets) 
 
 We will code in JavaScript using the [p5.js library](https://p5js.org/) and [Sublime Text Editor](https://www.sublimetext.com/3), though you can of course use any other text editor. Otherwise, download Sublime Text Editor 3 and Let's start by setting up a blank template in p5.js, on which we'll code, or "sketch", our designs. Download, save and open this repo somewhere on your computer. In the code folder first example titled "empty example", you should have the following file organization in your directory:
 - empty-example [folder]
