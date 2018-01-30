@@ -198,3 +198,4 @@ What this does is create a single sketch with a name "sketch01" on our html brow
 For us, we simply need to rename all the variables in the "instance mode" format. A little tedious, but it will be worth it. 
 
 [TO DO] compression: http://www.businesscards.org/design-guide/printing/resolution-guide/
+http://www.gimpusers.com/forums/gimp-user/17913-how-to-shrink-photo-retain-quality-business-card-design
