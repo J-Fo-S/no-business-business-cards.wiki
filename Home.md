@@ -197,4 +197,4 @@ What this does is create a single sketch with a name "sketch01" on our html brow
 
 For us, we simply need to rename all the variables in the "instance mode" format. A little tedious, but it will be worth it. 
 
-__note: when running our code in instance mode, I found a bug in p5.js with p.rectMode(CENTER) and rotate(TWO_PI). I reported it, so until it gets fixed we'll have to work around the bug.
+[TO DO] compression: http://www.businesscards.org/design-guide/printing/resolution-guide/
