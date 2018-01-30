@@ -139,7 +139,62 @@ Now, we'll go step by step to create a model - but please experiment! The only r
 
 Though we have the options of writing text into html and css files, for sake of ease and functionality we will use the text objects in the p5.js library. Go to our trusty p5.js reference site and search for "typography". You will see we have a good two-hands-full of text objects. Read through them to get a feel for the options.
 
-I will start off old-fashioned and by the book, with the text on the left, company and logo on the right.
+I will start off old-fashioned and by the book, with the text on the left, company and logo on the right. We can position and size our text proportionally just like we did with our shapes and layouts. Experiment placing and sizing the text to your best sensibilities while maintaining the ratio, for we will need to resize everything later.
 
+### VI. Drawing Multiple Designs on One Screen ("Instance Mode")
 
+Excellent - we've come a pretty good ways. Now we are must go off the deep end into more advanced JavaScript structures in order to run multiple drawings on the same page. We will need to do this in order to have, say, 10 versions of a card on one sheet of paper so we can print out cards. We are going to use what is called "instance mode" in p5.js. What this does is essentially allow us to have multiple canvasses with names, so that we can draw different things on each one.
 
+This may be likely confusing at first, but don't fear - once the set up is done, you can code just like we have been doing. Only now, you can code for multiple card designs at once!
+
+The basic set up for instance mode is the following:
+
+```javascript
+var globals = {};   
+globals.someGlobalVariable = 0;
+// do for all other global variables
+
+new p5(function (p) {
+  "use strict";
+ 
+  var someSketchVariable = 255;
+ 
+  p.setup = function () {
+    p.createCanvas(600, 400);
+  };
+ 
+  p.draw = function () {
+    p.background(globals.someGlobalVariable);
+    p.fill(someSketchVariable);
+    p.rect(100,100,400,200);
+  };
+ 
+}, "sketch01");
+```
+
+Except we aren't using the draw function for this project (unless you decide you want to), so we can even more simply have
+
+```javascript
+var globals = {};   
+globals.someGlobalVariable = 0;
+// do for all other global variables
+
+new p5(function (p) {
+  "use strict";
+ 
+  var someSketchVariable = 255;
+ 
+  p.setup = function () {
+    p.createCanvas(600, 400);
+    p.background(globals.someGlobalVariable);
+    p.fill(someSketchVariable);
+    p.rect(100,100,400,200);
+  };
+ 
+}, "sketch01");
+```
+What this does is create a single sketch with a name "sketch01" on our html browser. Simply duplicate this and give a new name "sketch02" or whatever, and then you will have two sketches in your window. Now you may design both however you want and run them simultaneously.
+
+For us, we simply need to rename all the variables in the "instance mode" format. A little tedious, but it will be worth it. 
+
+__note: when running our code in instance mode, I found a bug in p5.js with p.rectMode(CENTER) and rotate(TWO_PI). I reported it, so until it gets fixed we'll have to work around the bug.
